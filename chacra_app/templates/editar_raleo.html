@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Editar tarea de raleo</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.fecha.label }}
+        {{ form.fecha(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.descripcion.label }}
+        {{ form.descripcion(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.trabajador_id.label }}
+        {{ form.trabajador_id(class="form-select") }}
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a href="{{ url_for('raleo') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

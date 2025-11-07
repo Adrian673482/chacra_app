@@ -1,0 +1,7 @@
+<h2>Nuevo Trabajador</h2>
+<form method="post">
+    {{ form.hidden_tag() }}
+    {{ form.nombre.label }} {{ form.nombre(size=30) }}<br>
+    {{ form.rol.label }} {{ form.rol(size=30) }}<br>
+    {{ form.submit() }}
+</form>

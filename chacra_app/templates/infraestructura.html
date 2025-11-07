@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+    <h2 class="text-center mb-4">🏗️ Infraestructura</h2>
+    <p class="lead text-center mb-5">Conocé los espacios y herramientas que hacen posible nuestra producción.</p>
+
+    <div class="row">
+        {% for item in infraestructura %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                {% if item.imagen %}
+                <img src="{{ url_for('static', filename='img/' + item.imagen) }}" class="card-img-top" alt="{{ item.nombre }}">
+                {% else %}
+                <div class="bg-light text-center py-5 text-muted">
+                    <i class="fas fa-image fa-2x"></i><br>
+                    Sin imagen disponible
+                </div>
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ item.nombre }}</h5>
+                    <p class="card-text">{{ item.descripcion[:100] }}...</p>
+                    <div class="mt-auto text-end">
+                        <button type="button" class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#modal{{ loop.index }}">
+                            Ver más
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="modal{{ loop.index }}" tabindex="-1" aria-labelledby="modalLabel{{ loop.index }}" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="modalLabel{{ loop.index }}">{{ item.nombre }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+              </div>
+              <div class="modal-body">
+                {% if item.imagen %}
+                <img src="{{ url_for('static', filename='img/' + item.imagen) }}" class="img-fluid mb-3" alt="{{ item.nombre }}">
+                {% endif %}
+                <p>{{ item.descripcion }}</p>
+                {% if item.ubicacion %}
+                <p><strong>Ubicación:</strong> {{ item.ubicacion }}</p>
+                {% endif %}
+                {% if item.estado %}
+                <p><strong>Estado:</strong> {{ item.estado }}</p>
+                {% endif %}
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+

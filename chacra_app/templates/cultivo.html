@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="my-4 text-center">Cultivos de Río Colorado</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Variedad</th>
+            <th>Superficie (ha)</th>
+            <th>Cantidad de plantas</th>
+            <th>Producción estimada (ton)</th>
+            <th>Fecha de plantación</th>
+            <th>Estado</th>
+            <th>Notas</th>
+            <th>Descripción</th>
+            <th>Meses de cosecha</th>
+            <th>Imagen</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cultivo in cultivos %}
+        <tr>
+            <td>{{ cultivo.nombre }}</td>
+            <td>{{ cultivo.tipo }}</td>
+            <td>{{ cultivo.variedad }}</td>
+            <td>{{ cultivo.superficie or '' }}</td>
+            <td>{{ cultivo.cantidad_plantas or '' }}</td>
+            <td>{{ cultivo.produccion_estimada or '' }}</td>
+            <td>{{ cultivo.fecha_plantacion or '' }}</td>
+            <td>{{ cultivo.estado or '' }}</td>
+            <td>{{ cultivo.notas or '' }}</td>
+            <td>{{ cultivo.descripcion or '' }}</td>
+            <td>{{ cultivo.meses_cosecha or '' }}</td>
+            <td>
+                {% if cultivo.imagen %}
+                    <img src="{{ url_for('static', filename='img/' + cultivo.imagen) }}" width="100">
+                {% else %}
+                    Sin imagen
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<h3>Agregar nuevo cultivo</h3>
+<form method="POST" class="needs-validation" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form.nombre.label }} {{ form.nombre(class="form-control") }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.tipo.label }} {{ form.tipo(class="form-control", id="tipo") }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.variedad.label }} {{ form.variedad(class="form-control", id="variedad") }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.superficie.label }} {{ form.superficie(class="form-control") }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.cantidad_plantas.label }} {{ form.cantidad_plantas(class="form-control") }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.produccion_estimada.label }} {{ form.produccion_estimada(class="form-control") }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.fecha_plantacion.label }} {{ form.fecha_plantacion(class="form-control") }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.estado.label }} {{ form.estado(class="form-control") }}
+        </div>
+        <div class="col-md-12 mb-3">
+            {{ form.notas.label }} {{ form.notas(class="form-control") }}
+        </div>
+        <div class="col-md-12 mb-3">
+            {{ form.descripcion.label }} {{ form.descripcion(class="form-control") }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.meses_cosecha.label }} {{ form.meses_cosecha(class="form-control", id="meses_cosecha") }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form.imagen.label }} {{ form.imagen(class="form-control") }}
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const tipoSelect = document.getElementById('tipo');
+    const variedadSelect = document.getElementById('variedad');
+    const mesesInput = document.getElementById('meses_cosecha');
+
+    const opcionesVariedades = {
+        "Manzana": {"Red Delicious":"Febrero - Marzo","Granny Smith":"Marzo - Abril","Gala":"Enero - Febrero"},
+        "Pera": {"Williams":"Enero - Febrero","Packham’s Triumph":"Febrero - Marzo","Abate Fetel":"Marzo - Abril"},
+        "Cereza": {"Lapins":"Noviembre - Diciembre","Bing":"Diciembre","Stella":"Diciembre - Enero"}
+    };
+
+    function actualizarVariedades(tipo) {
+        const variedades = opcionesVariedades[tipo] || {};
+        variedadSelect.innerHTML = '';
+        for (let v in variedades) {
+            let option = document.createElement('option');
+            option.value = v;
+            option.textContent = v;
+            variedadSelect.appendChild(option);
+        }
+        mesesInput.value = '';
+    }
+
+    function actualizarMeses() {
+        const tipo = tipoSelect.value;
+        const variedad = variedadSelect.value;
+        mesesInput.value = opcionesVariedades[tipo]?.[variedad] || '';
+    }
+
+    // Al cargar la página
+    if (tipoSelect.value) actualizarVariedades(tipoSelect.value);
+
+    // Eventos
+    tipoSelect.addEventListener('change', () => {
+        actualizarVariedades(tipoSelect.value);
+    });
+
+    variedadSelect.addEventListener('change', actualizarMeses);
+});
+</script>
+
+{% endblock %}
+
+
+

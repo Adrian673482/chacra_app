@@ -1,0 +1,92 @@
+/* Tipografía general */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #d4edda;
+}
+
+/* Contenido principal */
+main {
+    min-height: 70vh;
+}
+
+/* Footer */
+footer {
+    font-size: 0.9rem;
+    background-color: #198754;
+    color: white;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+footer a:hover {
+    opacity: 0.7;
+}
+
+/* Íconos en el menú */
+.navbar-nav .nav-link i {
+    margin-right: 6px;
+}
+
+/* Botón activo */
+.navbar-nav .nav-link.active {
+    font-weight: bold;
+    border-bottom: 2px solid #fff;
+}
+
+/* Responsive ajustes */
+@media (max-width: 768px) {
+    .navbar-brand img {
+        width: 24px;
+        height: 24px;
+    }
+
+    footer {
+        padding: 2rem 1rem;
+    }
+}
+
+/* Transiciones generales */
+a, button, .card {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover en enlaces del navbar */
+.nav-link:hover {
+    color: #d4f8d4;
+    transform: scale(1.05);
+}
+
+/* Hover en cards */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Botones animados */
+.btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}

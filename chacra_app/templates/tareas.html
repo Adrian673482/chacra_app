@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+    <h2 class="text-center mb-4">📋 Tareas Agrícolas</h2>
+
+    <div class="card mb-5">
+        <div class="card-header bg-success text-white">
+            Agregar / Editar tarea
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('tareas') }}">
+                {{ form.hidden_tag() }}
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        {{ form.tipo.label(class="form-label") }}
+                        {{ form.tipo(class="form-select", id="tipo") }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.fecha_programada.label(class="form-label") }}
+                        {{ form.fecha_programada(class="form-control") }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.fecha_realizada.label(class="form-label") }}
+                        {{ form.fecha_realizada(class="form-control") }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.sector.label(class="form-label") }}
+                        {{ form.sector(class="form-control") }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.trabajador_id.label(class="form-label") }}
+                        {{ form.trabajador_id(class="form-select") }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ form.estado.label(class="form-label") }}
+                        {{ form.estado(class="form-select") }}
+                    </div>
+                    <div class="col-md-8">
+                        {{ form.notas.label(class="form-label") }}
+                        {{ form.notas(class="form-control") }}
+                    </div>
+
+                    <!-- Campos específicos para raleo -->
+                    <div id="raleo-fields" class="row g-3 mt-3" style="display: none;">
+                        <div class="col-md-4">
+                            {{ form.variedad_fruta.label(class="form-label") }}
+                            {{ form.variedad_fruta(class="form-select") }}
+                        </div>
+                        <div class="col-md-4">
+                            {{ form.cantidad_eliminada.label(class="form-label") }}
+                            {{ form.cantidad_eliminada(class="form-control") }}
+                        </div>
+                        <div class="col-md-4">
+                            {{ form.metodo_raleo.label(class="form-label") }}
+                            {{ form.metodo_raleo(class="form-select") }}
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 text-end">
+                    {{ form.submit(class="btn btn-success") }}
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h3 class="mb-3">📑 Listado de tareas</h3>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Tipo</th>
+                    <th>Fecha Programada</th>
+                    <th>Fecha Realizada</th>
+                    <th>Sector</th>
+                    <th>Trabajador</th>
+                    <th>Estado</th>
+                    <th>Notas</th>
+                    <th>Detalles Raleo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tarea in tareas %}
+                <tr>
+                    <td>{{ tarea.tipo }}</td>
+                    <td>{{ tarea.fecha_programada.strftime('%Y-%m-%d') }}</td>
+                    <td>{% if tarea.fecha_realizada %}{{ tarea.fecha_realizada.strftime('%Y-%m-%d') }}{% else %}-{% endif %}</td>
+                    <td>{{ tarea.sector }}</td>
+                    <td>{{ tarea.trabajador.nombre if tarea.trabajador else '—' }}</td>
+                    <td>{{ tarea.estado }}</td>
+                    <td>{{ tarea.notas or '—' }}</td>
+                    <td>
+                        {% if tarea.tipo == 'raleo' %}
+                            <ul class="list-unstyled mb-0">
+                                <li><strong>Variedad:</strong> {{ tarea.variedad_fruta }}</li>
+                                <li><strong>Cantidad:</strong> {{ tarea.cantidad_eliminada }}</li>
+                                <li><strong>Método:</strong> {{ tarea.metodo_raleo }}</li>
+                            </ul>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- JavaScript para mostrar/ocultar campos de raleo -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const tipoSelect = document.getElementById('tipo');
+    const raleoFields = document.getElementById('raleo-fields');
+
+    function toggleRaleoFields() {
+        if (tipoSelect.value === 'raleo') {
+            raleoFields.style.display = 'flex';
+        } else {
+            raleoFields.style.display = 'none';
+        }
+    }
+
+    tipoSelect.addEventListener('change', toggleRaleoFields);
+
+    // Mostrar campos si ya está seleccionado "raleo" al cargar
+    toggleRaleoFields();
+});
+</script>
+{% endblock %}
+

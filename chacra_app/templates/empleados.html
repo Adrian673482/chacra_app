@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+    <h2 class="text-center mb-4">👨‍🌾 Empleados de la Chacra</h2>
+    <p class="lead text-center mb-5">Conocé a las personas que hacen posible el trabajo diario en Río Colorado.</p>
+
+    <div class="row">
+        {% for empleado in empleados %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-success">{{ empleado.nombre }}</h5>
+                    <p class="card-text"><strong>Rol:</strong> {{ empleado.rol }}</p>
+                    <div class="mt-auto text-end">
+                        <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal{{ loop.index }}">
+                            Ver perfil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="modal{{ loop.index }}" tabindex="-1" aria-labelledby="modalLabel{{ loop.index }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalLabel{{ loop.index }}">{{ empleado.nombre }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Rol:</strong> {{ empleado.rol }}</p>
+                        <p><strong>Descripción:</strong> {{ empleado.descripcion or "Sin descripción disponible." }}</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <hr class="my-5">
+
+    <h4 class="mb-3">Agregar nuevo empleado</h4>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="row g-3">
+            <div class="col-md-6">
+                {{ form.nombre.label(class="form-label") }}
+                {{ form.nombre(class="form-control") }}
+            </div>
+            <div class="col-md-6">
+                {{ form.rol.label(class="form-label") }}
+                {{ form.rol(class="form-control") }}
+            </div>
+            <div class="col-12">
+                {{ form.descripcion.label(class="form-label") }}
+                {{ form.descripcion(class="form-control", rows=3) }}
+            </div>
+        </div>
+        <div class="mt-4 text-end">
+            {{ form.submit(class="btn btn-success") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

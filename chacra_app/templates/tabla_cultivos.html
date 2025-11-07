@@ -1,0 +1,23 @@
+{% for cultivo in cultivos %}
+<tr>
+    <td>{{ cultivo.nombre }}</td>
+    <td>
+        {% if 'manzana' in cultivo.nombre|lower %}
+            Manzana
+        {% elif 'pera' in cultivo.nombre|lower %}
+            Pera
+        {% elif 'cereza' in cultivo.nombre|lower %}
+            Cereza
+        {% else %}
+            Otro
+        {% endif %}
+    </td>
+    <td>{{ cultivo.variedad if cultivo.variedad else '-' }}</td>
+    <td>{{ cultivo.superficie if cultivo.superficie else '-' }}</td>
+    <td>{{ cultivo.cantidad_plantas if cultivo.cantidad_plantas else '-' }}</td>
+    <td>{{ cultivo.produccion_estimada if cultivo.produccion_estimada else '-' }}</td>
+    <td>{{ cultivo.fecha_plantacion.strftime('%d/%m/%Y') if cultivo.fecha_plantacion else '-' }}</td>
+    <td>{{ cultivo.estado if cultivo.estado else '-' }}</td>
+    <td>{{ cultivo.notas if cultivo.notas else '-' }}</td>
+</tr>
+{% endfor %}

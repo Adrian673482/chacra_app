@@ -1,0 +1,8 @@
+<h2>Nuevo Cultivo</h2>
+<form method="post">
+    {{ form.hidden_tag() }}
+    {{ form.nombre.label }} {{ form.nombre(size=30) }}<br>
+    {{ form.descripcion.label }} {{ form.descripcion(cols=40, rows=4) }}<br>
+    {{ form.imagen.label }} {{ form.imagen(size=30) }}<br>
+    {{ form.submit() }}
+</form>
